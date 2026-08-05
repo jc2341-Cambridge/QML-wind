@@ -1,0 +1,10 @@
+numpy==1.26.4
+pandas==2.2.2
+scikit-learn==1.5.1
+torch==2.7.1
+pennylane==0.45.0
+pennylane-lightning==0.45.0
+amazon-braket-sdk==1.124.0
+amazon-braket-pennylane-plugin==1.35.0
+transformers==4.52.4
+pytest>=8,<9
