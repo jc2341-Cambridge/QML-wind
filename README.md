@@ -1,9 +1,8 @@
 # CNN--FC-QNN reproducibility package
 
-This directory contains the source-only companion code for `../paper.tex`. It
-implements data preparation, model training, classical baselines, temporal
-evaluation, finite-shot QPU inference, and Rigetti readout-error mitigation
-(REM).
+Public research code for CNN–FC-QNN wind-speed forecasting. It implements
+data preparation, model training, classical baselines, temporal evaluation,
+finite-shot QPU inference, and Rigetti readout-error mitigation (REM).
 
 The repository intentionally excludes ERA5 records, trained checkpoints,
 predictions, hardware counts, calibration outputs, cloud task identifiers,
@@ -12,7 +11,7 @@ credentials, and private storage names. Generated files belong under
 
 ## Scope and scientific contract
 
-The package fixes the manuscript configuration:
+The package fixes the study configuration:
 
 - ERA5 anchor: `51.75 N, 3.25 W` in South Wales.
 - Input window: 24 hourly observations.
@@ -22,12 +21,12 @@ The package fixes the manuscript configuration:
 - Deployed initialization: seed 40, selected from `{10, 20, 40, 80, 160}`.
 - Hardware circuit: four qubits, two variational layers, nearest-neighbour
   CNOT chain, and Pauli-\(Z\) expectation measurements.
-- Manuscript hardware budget: 1000 shots per forecast circuit.
+- Hardware budget: 1000 shots per forecast circuit.
 
 The architecture search over qubit width, circuit depth, embedding, and
-entanglement is documented in the manuscript but is not rerun by this package.
-`src/config.py` and `assert_manuscript_architecture()` enforce the locked
-four-qubit/two-layer, 681-parameter architecture.
+entanglement is not rerun by this package. `src/config.py` and
+`assert_manuscript_architecture()` enforce the locked four-qubit/two-layer,
+681-parameter architecture.
 
 ## Protocol overview
 
@@ -66,9 +65,9 @@ the final seasonal holdout. SVR-RBF is deterministic.
 ## Directory layout
 
 ```text
-code/
+.
 ├── src/
-│   ├── config.py       # locked manuscript constants
+│   ├── config.py       # locked study constants
 │   ├── data.py         # CSV loading, windows, purging, folds, scaling
 │   ├── models.py       # 681-parameter CNN--FC-QNN
 │   ├── baselines.py    # MLP, LSTM, PatchTST, matched-CNN heads, SVR
@@ -245,11 +244,11 @@ python scripts/run_hardware.py --backend ionq --check-device
 
 ### Shot modes
 
-- `--shots 1000`: manuscript protocol.
+- `--shots 1000`: study protocol.
 - `--shots 100`: lower-cost pilot protocol only.
 
 Outputs include the shot count and protocol label in both filenames and
-metadata. Do not report 100-shot pilot results as manuscript-protocol results.
+metadata. Do not report 100-shot pilot results as 1000-shot protocol results.
 
 ### Rigetti REM calibration
 
@@ -321,8 +320,7 @@ python scripts/run_hardware.py `
   --max-tasks <approved-task-count>
 ```
 
-The historical project contains a 100-shot IonQ pilot. The 1000-shot path in
-this package implements the manuscript setting but requires a new paid run.
+The 1000-shot path implements the study protocol and requires a paid run.
 
 ## Verification
 
@@ -346,24 +344,10 @@ The source-tree audit rejects datasets, checkpoints, result artifacts, local
 absolute paths, stale deployment-seed references, AWS credentials and
 identifiers, GitHub token formats, private keys, and private storage locations.
 
-## Security and publication policy
-
-- Do not add `.env`, `.aws`, credential, token, private-key, cost-ledger, task
-  manifest, checkpoint, data, or result files.
-- Do not paste GitHub personal access tokens into commands, remotes, source
-  files, notebooks, or documentation.
-- Use Git Credential Manager or an authenticated GitHub CLI session for GitHub
-  access; neither stores a token in this source tree.
-- If a token has ever been committed or shared, revoke it in GitHub immediately
-  and create a replacement with the minimum required permissions. Deleting the
-  current file is not sufficient because Git history may retain the secret.
-- Commit this directory's source files only. Keep all generated artifacts and
-  cloud evidence outside the commit.
-
 ## Known limits
 
 - Data and checkpoints are intentionally not distributed here.
-- Architecture-sweep figures and manuscript numerical tables are not generated
+- Architecture-sweep figures and study numerical tables are not generated
   from hard-coded values in this package.
 - QPU availability, queueing, pricing, permissions, and calibration drift are
   external runtime conditions.
